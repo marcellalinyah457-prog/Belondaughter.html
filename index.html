@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belon Daughter</title>
+    <style>
+        /* Gaya Asas Laman Web */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: #333;
+        }
+
+        /* Kotak Utama */
+        .container {
+            background-color: white;
+            width: 90%;
+            max-width: 500px;
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        /* Kawalan Halaman (Sembunyikan halaman yang tidak aktif) */
+        .page {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Gaya Teks */
+        h1 {
+            color: #d81b60;
+            font-size: 2.2em;
+            margin-bottom: 20px;
+            text-transform: capitalize;
+        }
+
+        h2 {
+            color: #880e4f;
+            margin-bottom: 20px;
+        }
+
+        /* Gaya Senarai Nama */
+        ul.name-list {
+            list-style-type: none;
+            padding: 0;
+            margin: 20px 0;
+        }
+
+        ul.name-list li {
+            background-color: #fce4ec;
+            color: #880e4f;
+            margin: 10px 0;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+
+        /* Gaya Gambar Profil */
+        .profile-pic {
+            width: 220px;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 5px solid #f8bbd0;
+            margin-bottom: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .member-name {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #d81b60;
+            margin: 10px 0 5px 0;
+        }
+
+        .member-dob {
+            font-size: 1.1em;
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        /* Gaya Butang Navigasi */
+        .btn-group {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        button {
+            background-color: #d81b60;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 1em;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background-color: #ad1457;
+        }
+
+        button.prev-btn {
+            background-color: #9e9e9e;
+        }
+
+        button.prev-btn:hover {
+            background-color: #757575;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <!-- HALAMAN 1: Muka Depan -->
+        <div id="page1" class="page active">
+            <h1>Welcome to Belon Daughter</h1>
+            <p>Selamat datang ke laman kenangan keluarga kami.</p>
+            <div class="btn-group">
+                <button onclick="showPage(2)">Seterusnya &rarr;</button>
+            </div>
+        </div>
+
+        <!-- HALAMAN 2: Senarai Nama -->
+        <div id="page2" class="page">
+            <h2>Senarai Ahli Keluarga</h2>
+            <ul class="name-list">
+                <li>1. Lydiana Lamah anak Belon</li>
+                <li>2. Rabecca Lina anak Belon</li>
+                <li>3. Kurina Anak Belon</li>
+                <li>4. Marcella Linyah anak Belon</li>
+            </ul>
+            <div class="btn-group">
+                <button class="prev-btn" onclick="showPage(1)">&larr; Kembali</button>
+                <button onclick="showPage(3)">Seterusnya &rarr;</button>
+            </div>
+        </div>
+
+        <!-- HALAMAN 3: Gambar & Info Orang Pertama -->
+        <div id="page3" class="page">
+            <!-- Gantikan 'gambar1.jpg' dengan nama fail gambar sebenar anda -->
+            <img src="FB_IMG_1796782528476.jpg" alt="Gambar 1" class="profile-pic">
+            <div class="member-name">Lydiana Lamah anak Belon</div>
+            <div class="member-dob">Tarikh Lahir: 09 August 1995</div>
+            
+            <div class="btn-group">
+                <button class="prev-btn" onclick="showPage(2)">&larr; Kembali</button>
+                <button onclick="showPage(4)">Seterusnya &rarr;</button>
+            </div>
+        </div>
+
+        <!-- HALAMAN 4: Gambar & Info Orang Kedua -->
+        <div id="page4" class="page">
+            <img src="FB_IMG_1796783139649.jpg" alt="Gambar 2" class="profile-pic">
+            <div class="member-name">Rabecca Lina anak Belon</div>
+            <div class="member-dob">Tarikh Lahir: 16 April 1998</div>
+            
+            <div class="btn-group">
+                <button class="prev-btn" onclick="showPage(3)">&larr; Kembali</button>
+                <button onclick="showPage(5)">Seterusnya &rarr;</button>
+            </div>
+        </div>
+
+        <!-- HALAMAN 5: Gambar & Info Orang Ketiga -->
+        <div id="page5" class="page">
+            <img src="IMG-20241020-WA0062.jpg" alt="Gambar 3" class="profile-pic">
+            <div class="member-name">Kurina anak Belon</div>
+            <div class="member-dob">Tarikh Lahir: 20 April 1999</div>
+            
+            <div class="btn-group">
+                <button class="prev-btn" onclick="showPage(4)">&larr; Kembali</button>
+                <button onclick="showPage(6)">Seterusnya &rarr;</button>
+            </div>
+        </div>
+
+        <!-- HALAMAN 6: Gambar & Info Orang Keempat -->
+        <div id="page6" class="page">
+            <img src="f4800219f21854c25f423d7e063bc_0.webp" alt="Gambar 4" class="profile-pic">
+            <div class="member-name">Marcella Linyah anak Belon</div>
+            <div class="member-dob">Tarikh Lahir: 08 July 2008</div>
+            
+            <div class="btn-group">
+                <button class="prev-btn" onclick="showPage(5)">&larr; Kembali</button>
+                <button onclick="showPage(1)">Mula Semula &#8634;</button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- JavaScript untuk menukar halaman -->
+    <script>
+        function showPage(pageNumber) {
+            // Sembunyikan semua halaman
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => {
+                page.classList.remove('active');
+            });
+
+            // Paparkan halaman yang dipilih
+            document.getElementById('page' + pageNumber).classList.add('active');
+        }
+    </script>
+
+</body>
+</html>
